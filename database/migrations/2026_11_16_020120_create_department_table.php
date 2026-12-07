@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        if (Schema::hasTable('department')) {
+            return;
+        }
+
+        Schema::create('department', function (Blueprint $table) {
+            $table->id();
+            $table->string('department_id', 50)->unique();
+            $table->string('college', 100);
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('department');
+    }
+};
