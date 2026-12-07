@@ -52,6 +52,10 @@ class LoginController extends Controller
                 return redirect()->route('admin.dashboard')->with('success', 'Welcome Admin!');
             }
 
+            if (Auth::user()->role === 'student') {
+                return redirect()->route('student.dashboard')->with('success', 'Login successful.');
+            }
+
             // Default redirect para sa normal users
             return redirect()->route('user.dashboard')->with('success', 'Login successful.');
         }
